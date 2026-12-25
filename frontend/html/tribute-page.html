@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tribute to Ada Lovelace</title>
+</head>
+<body>
+
+  <!-- <header> introduces the page title and subtitle -->
+  <header>
+    <h1>Ada Lovelace</h1>
+    <p><em>The World&rsquo;s First Computer Programmer (1815&ndash;1852)</em></p>
+    <hr />
+  </header>
+
+  <main>
+    <!-- Hero image section -->
+    <figure>
+      <img 
+        src="https://placeholder.com" 
+        alt="Historical portrait illustration of Ada Lovelace" 
+        width="300" 
+        height="200" 
+      />
+      <figcaption>
+        Augusta Ada King, Countess of Lovelace, mathematician and writer.
+      </figcaption>
+    </figure>
+
+    <!-- <blockquote> highlights a famous quote with proper attribution -->
+    <section aria-labelledby="quote-heading">
+      <h2 id="quote-heading">Notable Quote</h2>
+      <blockquote>
+        &ldquo;That brain of mine is something more than merely mortal; as time will show.&rdquo;
+        <footer>&mdash; <cite>Ada Lovelace, 1843</cite></footer>
+      </blockquote>
+    </section>
+
+    <hr />
+
+    <!-- Chronological timeline using <time> for machine-readable dates -->
+    <section aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">Key Milestones</h2>
+      <ul>
+        <li>
+          <strong><time datetime="1815-12-10">December 10, 1815</time>:</strong> 
+          Born in London, England.
+        </li>
+        <li>
+          <strong><time datetime="1833">1833</time>:</strong> 
+          Met Charles Babbage and examined his prototype Difference Engine.
+        </li>
+        <li>
+          <strong><time datetime="1843">1843</time>:</strong> 
+          Published her famous <em>Note G</em>, containing the first algorithm 
+          intended to be processed by a machine.
+        </li>
+        <li>
+          <strong><time datetime="1852-11-27">November 27, 1852</time>:</strong> 
+          Passed away at age 36, leaving a lasting legacy in computing.
+        </li>
+      </ul>
+    </section>
+
+    <!-- <details> creates an interactive collapsible section with zero JavaScript -->
+    <details>
+      <summary><strong>Read More About Note G</strong></summary>
+      <p>
+        In her translation of Luigi Menabrea&rsquo;s paper on the Analytical Engine, 
+        Ada added extensive notes that were three times longer than the original article, 
+        explaining how the machine could manipulate symbols and music, not just numbers.
+      </p>
+    </details>
+  </main>
+
+  <footer>
+    <hr />
+    <p>
+      Learn more on 
+      <a href="https://wikipedia.org" target="_blank" rel="noopener noreferrer">
+        Wikipedia
+      </a>.
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Builders Meetup 2027 - Invitation</title>
+</head>
+<body>
+
+  <header>
+    <fieldset>
+      <legend><strong>YOU ARE INVITED</strong></legend>
+      <h1>Annual Web Builders Meetup 2027</h1>
+      <p>Join local developers, designers, and students for a full day of live demos, networking, and workshops.</p>
+
+      <!-- Event logistics using <time> and <address> -->
+      <p>
+        <strong>Date:</strong> <time datetime="2027-01-16">Saturday, January 16, 2027</time><br />
+        <strong>Time:</strong> 10:00 AM &ndash; 4:00 PM EAT<br />
+        <strong>Venue:</strong> Innovation Village, Ntinda, Kampala
+      </p>
+    </fieldset>
+  </header>
+
+  <main>
+    <!-- Event Agenda Table -->
+    <section aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Event Schedule</h2>
+      <table border="1" cellpadding="8">
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Session</th>
+            <th scope="col">Speaker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>10:00 AM</td>
+            <td>Registration &amp; Morning Coffee</td>
+            <td>Organizing Team</td>
+          </tr>
+          <tr>
+            <td>11:00 AM</td>
+            <td>Keynote: Mastering Core Web Foundations</td>
+            <td>David Ochieng</td>
+          </tr>
+          <tr>
+            <td>01:00 PM</td>
+            <td>Networking Lunch</td>
+            <td>All Attendees</td>
+          </tr>
+          <tr>
+            <td>02:30 PM</td>
+            <td>Hands-on Workshop: Accessible Web Forms</td>
+            <td>Grace Namukasa</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr />
+
+    <!-- Native HTML RSVP Form with built-in browser validation -->
+    <section aria-labelledby="rsvp-heading">
+      <h2 id="rsvp-heading">Confirm Your Attendance (RSVP)</h2>
+
+      <form action="#rsvp-submitted" method="get">
+        <fieldset>
+          <legend><strong>Guest Registration</strong></legend>
+
+          <p>
+            <label for="guest-name"><strong>Full Name (Required):</strong></label><br />
+            <input type="text" id="guest-name" name="guest_name" placeholder="e.g., Moses Kato" required />
+          </p>
+
+          <p>
+            <label for="guest-email"><strong>Email Address (Required):</strong></label><br />
+            <input type="email" id="guest-email" name="guest_email" placeholder="you@example.com" required />
+          </p>
+
+          <p>
+            <label for="ticket-type"><strong>Attendance Track:</strong></label><br />
+            <select id="ticket-type" name="ticket_type">
+              <option value="student">Student Pass (Free)</option>
+              <option value="professional">Developer Pass</option>
+              <option value="speaker">Speaker / Mentor</option>
+            </select>
+          </p>
+
+          <!-- <datalist> creates a searchable autocomplete dropdown natively -->
+          <p>
+            <label for="dietary"><strong>Dietary Preference:</strong></label><br />
+            <input list="dietary-options" id="dietary" name="dietary" placeholder="Choose or type..." />
+            <datalist id="dietary-options">
+              <option value="No Restrictions"></option>
+              <option value="Vegetarian"></option>
+              <option value="Vegan"></option>
+              <option value="Halal"></option>
+            </datalist>
+          </p>
+
+          <p>
+            <label for="notes"><strong>Questions for Speakers (Optional):</strong></label><br />
+            <textarea id="notes" name="notes" rows="3" cols="35" placeholder="Write any topic requests here..."></textarea>
+          </p>
+
+          <button type="submit">Submit RSVP</button>
+          <button type="reset">Clear Form</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>

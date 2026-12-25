@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume - Samira Kaggwa</title>
+</head>
+<body>
+
+  <!-- Header containing name and semantic contact details -->
+  <header>
+    <h1>Samira Kaggwa</h1>
+    <p><strong>Junior Web Developer</strong></p>
+
+    <!-- <address> provides contact info for the author/owner of the document -->
+    <address>
+      Email: <a href="mailto:samira.k@example.com">samira.k@example.com</a> &bull;
+      Phone: <a href="tel:+256700000000">+256 700 000 000</a> &bull;
+      Location: Kampala, Uganda
+    </address>
+    <hr />
+  </header>
+
+  <main>
+    <!-- Professional Summary -->
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Professional Summary</h2>
+      <p>
+        Detail-oriented Junior Web Developer with strong foundations in semantic HTML5, 
+        web accessibility, and responsive document structure. Experienced in building clean, 
+        standards-compliant web pages.
+      </p>
+    </section>
+
+    <hr />
+
+    <!-- Work Experience -->
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Work Experience</h2>
+
+      <article>
+        <h3>Frontend Intern &mdash; BrightTech Solutions</h3>
+        <p><time datetime="2025-06">June 2025</time> &ndash; <time datetime="2026-12">Present</time></p>
+        <ul>
+          <li>Audited 15+ client web pages for semantic HTML structure and accessibility compliance.</li>
+          <li>Created reusable HTML form templates with native browser validation.</li>
+          <li>Collaborated with senior developers to document frontend component standards.</li>
+        </ul>
+      </article>
+    </section>
+
+    <hr />
+
+    <!-- Education -->
+    <section aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <article>
+        <h3>B.Sc. in Computer Science &mdash; Makerere University</h3>
+        <p><time datetime="2022">2022</time> &ndash; <time datetime="2025">2025</time></p>
+      </article>
+    </section>
+
+    <hr />
+
+    <!-- Skills using native <progress> elements for visual bars without CSS -->
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical Proficiency</h2>
+      <p>
+        <label for="html-skill">Semantic HTML5:</label><br />
+        <progress id="html-skill" value="95" max="100">95%</progress> 95%
+      </p>
+      <p>
+        <label for="a11y-skill">Web Accessibility (WCAG):</label><br />
+        <progress id="a11y-skill" value="85" max="100">85%</progress> 85%
+      </p>
+      <p>
+        <label for="git-skill">Git &amp; Version Control:</label><br />
+        <progress id="git-skill" value="80" max="100">80%</progress> 80%
+      </p>
+    </section>
+  </main>
+
+</body>
+</html>

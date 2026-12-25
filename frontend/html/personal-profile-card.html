@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Profile Card</title>
+</head>
+<body>
+
+  <!-- <main> defines the primary content of the page -->
+  <main>
+    <!-- <article> represents a self-contained component like a profile card -->
+    <article>
+      <!-- <fieldset> gives us a native border box without needing CSS -->
+      <fieldset>
+        <legend><strong>DEVELOPER PROFILE</strong></legend>
+
+        <!-- <figure> semantically pairs an image with its caption -->
+        <figure>
+          <img 
+            src="https://placeholder.com" 
+            alt="Headshot of Jordan Taylor" 
+            width="120" 
+            height="120" 
+          />
+          <figcaption><em>Frontend Web Developer &bull; Available for Hire</em></figcaption>
+        </figure>
+
+        <h1>Jordan Taylor</h1>
+        <p>
+          Passionate about building accessible, fast, and user-friendly websites 
+          using clean semantic web standards.
+        </p>
+
+        <hr />
+
+        <!-- <dl> (Description List) is ideal for label-and-value metadata -->
+        <h2>Quick Info</h2>
+        <dl>
+          <dt><strong>Location:</strong></dt>
+          <dd>Kampala, Uganda</dd>
+
+          <dt><strong>Focus Area:</strong></dt>
+          <dd>Semantic HTML5 &amp; Web Accessibility</dd>
+        </dl>
+
+        <!-- <ul> (Unordered List) displays items where order does not matter -->
+        <h2>Core Skills</h2>
+        <ul>
+          <li>HTML5 Document Architecture</li>
+          <li>ARIA &amp; Screen Reader Optimization</li>
+          <li>Technical Documentation</li>
+        </ul>
+
+        <hr />
+
+        <!-- <nav> groups primary action links together -->
+        <nav aria-label="Profile Actions">
+          <a href="mailto:jordan@example.com">Send Email</a> |
+          <a href="#projects">View Projects</a> |
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        </nav>
+      </fieldset>
+    </article>
+  </main>
+
+</body>
+</html>
