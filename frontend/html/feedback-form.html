@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback Form</title>
+</head>
+<body>
+  <header>
+    <h1>Share Your Feedback</h1>
+    <p>Tell us what worked well and what we can improve.</p>
+  </header>
+  <hr>
+
+  <main>
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Your Details</legend>
+        <p>
+          <label for="fb-name">Full Name</label><br>
+          <input id="fb-name" name="name" type="text" required placeholder="Alex Rivera">
+        </p>
+        <p>
+          <label for="fb-email">Email Address</label><br>
+          <input id="fb-email" name="email" type="email" required placeholder="alex@example.com">
+        </p>
+      </fieldset>
+      <br>
+
+      <fieldset>
+        <legend>Experience Rating</legend>
+        <p>
+          <label for="fb-category">Topic</label><br>
+          <select id="fb-category" name="category">
+            <option value="usability">Ease of use</option>
+            <option value="performance">Speed &amp; reliability</option>
+            <option value="support">Customer support</option>
+            <option value="features">Missing features</option>
+          </select>
+        </p>
+        <p>
+          <span>Overall rating:</span><br>
+          <label><input type="radio" name="rating" value="5"> 5 - Excellent</label><br>
+          <label><input type="radio" name="rating" value="4"> 4 - Good</label><br>
+          <label><input type="radio" name="rating" value="3"> 3 - Okay</label><br>
+          <label><input type="radio" name="rating" value="2"> 2 - Poor</label><br>
+          <label><input type="radio" name="rating" value="1"> 1 - Very poor</label>
+        </p>
+        <p>
+          <label for="fb-notes">Comments</label><br>
+          <textarea id="fb-notes" name="notes" rows="5" cols="45" placeholder="Write your thoughts here..."></textarea>
+        </p>
+        <p>
+          <label>
+            <input type="checkbox" name="followup" value="yes">
+            Contact me about this feedback
+          </label>
+        </p>
+      </fieldset>
+      <br>
+
+      <button type="submit">Submit Feedback</button>
+      <button type="reset">Clear</button>
+    </form>
+  </main>
+
+  <hr>
+  <footer>
+    <small>Thank you for helping us improve.</small>
+  </footer>
+</body>
+</html>

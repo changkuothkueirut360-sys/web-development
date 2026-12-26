@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>API Documentation</title>
+</head>
+<body>
+  <header>
+    <h1>Pulse API v1 Docs</h1>
+    <p>Reference guide for authenticating and querying endpoints.</p>
+  </header>
+  <hr>
+
+  <nav aria-label="Documentation contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#auth">Authentication</a></li>
+      <li><a href="#endpoints">Endpoints</a></li>
+      <li><a href="#errors">Error Codes</a></li>
+    </ol>
+  </nav>
+  <hr>
+
+  <main>
+    <article id="auth">
+      <h2>Authentication</h2>
+      <p>Send your API key in the <code>Authorization</code> header on every request.</p>
+      <pre><code>curl -X GET https://example.com \
+  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+    </article>
+
+    <article id="endpoints">
+      <h2>Endpoints</h2>
+      <h3>GET /v1/items</h3>
+      <p>Returns a paginated list of items.</p>
+      <dl>
+        <dt><code>limit</code> (query, optional)</dt>
+        <dd>Number of records to return (default <code>20</code>, max <code>100</code>).</dd>
+      </dl>
+    </article>
+
+    <article id="errors">
+      <h2>Error Codes</h2>
+      <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+          <tr>
+            <th scope="col">Status</th>
+            <th scope="col">Meaning</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>401</code></td>
+            <td>Unauthorized</td>
+            <td>Check or rotate your bearer token.</td>
+          </tr>
+          <tr>
+            <td><code>429</code></td>
+            <td>Rate Limited</td>
+            <td>Back off and retry after the reset window.</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </main>
+</body>
+</html>

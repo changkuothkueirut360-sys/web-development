@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login &amp; Registration</title>
+</head>
+<body>
+  <header>
+    <h1>Account Access</h1>
+    <nav aria-label="Authentication sections">
+      <a href="#login-section">Sign In</a> |
+      <a href="#register-section">Create Account</a>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+    <section id="login-section">
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Sign In</legend>
+          <p>
+            <label for="login-email">Email</label><br>
+            <input id="login-email" name="email" type="email" autocomplete="email" required>
+          </p>
+          <p>
+            <label for="login-password">Password</label><br>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </p>
+          <p>
+            <label><input type="checkbox" name="remember"> Remember this device</label>
+          </p>
+          <button type="submit">Log In</button>
+          <p><a href="#reset-help">Forgot password?</a></p>
+        </fieldset>
+      </form>
+    </section>
+    <br>
+
+    <section id="register-section">
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Create Account</legend>
+          <p>
+            <label for="reg-name">Full Name</label><br>
+            <input id="reg-name" name="name" type="text" autocomplete="name" required>
+          </p>
+          <p>
+            <label for="reg-email">Email</label><br>
+            <input id="reg-email" name="email" type="email" autocomplete="email" required>
+          </p>
+          <p>
+            <label for="reg-password">Password (min 8 characters)</label><br>
+            <input id="reg-password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+          </p>
+          <p>
+            <label>
+              <input type="checkbox" name="terms" required>
+              I agree to the <a href="#terms">Terms of Service</a>
+            </label>
+          </p>
+          <button type="submit">Register</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <aside id="reset-help">
+      <details>
+        <summary>Password Reset Help</summary>
+        <p>Enter your registered email in Sign In or contact support if you no longer have inbox access.</p>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>
