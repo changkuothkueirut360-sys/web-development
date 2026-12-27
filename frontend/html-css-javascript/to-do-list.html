@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persistent To-Do List</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .app {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      width: 380px;
+    }
+    form { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    input[type="text"] {
+      flex: 1;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      font-size: 0.95rem;
+    }
+    button.add-btn {
+      padding: 0.6rem 1rem;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filters { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .filter-btn {
+      background: #f1f5f9;
+      border: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.4rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #0f172a; color: #fff; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    li.completed span { text-decoration: line-through; color: #94a3b8; }
+    .task-text { cursor: pointer; flex: 1; }
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h2>Tasks</h2>
+    <form id="todo-form">
+      <input type="text" id="todo-input" placeholder="Add a new task..." required>
+      <button type="submit" class="add-btn">Add</button>
+    </form>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'vanilla_js_todos';
+    let todos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let currentFilter = 'all';
+
+    const form = document.getElementById('todo-form');
+    const input = document.getElementById('todo-input');
+    const list = document.getElementById('todo-list');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+      renderTodos();
+    }
+
+    function renderTodos() {
+      list.innerHTML = '';
+      const filtered = todos.filter((todo) => {
+        if (currentFilter === 'active') return !todo.completed;
+        if (currentFilter === 'completed') return todo.completed;
+        return true;
+      });
+
+      filtered.forEach((todo) => {
+        const li = document.createElement('li');
+        if (todo.completed) li.classList.add('completed');
+
+        const span = document.createElement('span');
+        span.className = 'task-text';
+        span.textContent = todo.text;
+        span.addEventListener('click', () => toggleTodo(todo.id));
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'delete-btn';
+        delBtn.textContent = '✕';
+        delBtn.setAttribute('aria-label', 'Delete task');
+        delBtn.addEventListener('click', () => deleteTodo(todo.id));
+
+        li.append(span, delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    function toggleTodo(id) {
+      todos = todos.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
+      saveAndRender();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter((t) => t.id !== id);
+      saveAndRender();
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      todos.push({ id: Date.now(), text, completed: false });
+      input.value = '';
+      saveAndRender();
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTodos();
+      });
+    });
+
+    renderTodos();
+  </script>
+</body>
+</html>

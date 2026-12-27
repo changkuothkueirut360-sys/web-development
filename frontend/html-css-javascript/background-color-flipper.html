@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hex Color Flipper</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #3b82f6;
+      transition: background-color 0.3s ease;
+    }
+    .panel {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem 2.5rem;
+      border-radius: 1rem;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    .hex-code {
+      font-family: ui-monospace, monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 1rem 0;
+      letter-spacing: 1px;
+    }
+    .actions { display: flex; gap: 0.75rem; justify-content: center; }
+    button {
+      padding: 0.7rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    #btn-generate { background: #0f172a; color: #fff; }
+    #btn-copy { background: #e2e8f0; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h2>Background Color</h2>
+    <div class="hex-code" id="hex-text">#3B82F6</div>
+    <div class="actions">
+      <button id="btn-generate">New Color</button>
+      <button id="btn-copy">Copy Hex</button>
+    </div>
+  </main>
+
+  <script>
+    const HEX_CHARS = '0123456789ABCDEF';
+    const hexText = document.getElementById('hex-text');
+    const copyBtn = document.getElementById('btn-copy');
+
+    function generateHexColor() {
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        const randomIndex = Math.floor(Math.random() * HEX_CHARS.length);
+        color += HEX_CHARS[randomIndex];
+      }
+      return color;
+    }
+
+    document.getElementById('btn-generate').addEventListener('click', () => {
+      const newColor = generateHexColor();
+      document.body.style.backgroundColor = newColor;
+      hexText.textContent = newColor;
+      copyBtn.textContent = 'Copy Hex';
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(hexText.textContent);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => (copyBtn.textContent = 'Copy Hex'), 1500);
+    });
+  </script>
+</body>
+</html>

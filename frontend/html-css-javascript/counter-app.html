@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Counter</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --positive: #16a34a;
+      --negative: #dc2626;
+      --border: #e2e8f0;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: var(--card);
+      padding: 2.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      width: 300px;
+    }
+    #count-display {
+      font-size: 4.5rem;
+      font-weight: 700;
+      margin: 1rem 0;
+      transition: color 0.2s ease;
+    }
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+    button {
+      padding: 0.65rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--card);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    button:hover { background: #f1f5f9; }
+    .hint { font-size: 0.8rem; color: #64748b; margin-top: 1.25rem; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Counter</h1>
+    <div id="count-display" aria-live="polite">0</div>
+    <div class="btn-group">
+      <button id="btn-decrease" aria-label="Decrease">−</button>
+      <button id="btn-reset">Reset</button>
+      <button id="btn-increase" aria-label="Increase">+</button>
+    </div>
+    <p class="hint">Tip: Use Up / Down arrow keys</p>
+  </main>
+
+  <script>
+    let count = 0;
+    const display = document.getElementById('count-display');
+
+    function updateUI() {
+      display.textContent = count;
+      if (count > 0) display.style.color = 'var(--positive)';
+      else if (count < 0) display.style.color = 'var(--negative)';
+      else display.style.color = 'var(--text)';
+    }
+
+    document.getElementById('btn-increase').addEventListener('click', () => {
+      count++;
+      updateUI();
+    });
+
+    document.getElementById('btn-decrease').addEventListener('click', () => {
+      count--;
+      updateUI();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      count = 0;
+      updateUI();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') { count++; updateUI(); }
+      if (e.key === 'ArrowDown') { count--; updateUI(); }
+    });
+  </script>
+</body>
+</html>

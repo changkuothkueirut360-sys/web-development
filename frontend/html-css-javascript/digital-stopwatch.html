@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Stopwatch</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .stopwatch {
+      background: #1e293b;
+      padding: 2.5rem;
+      border-radius: 1rem;
+      width: 340px;
+      text-align: center;
+    }
+    #timer-display {
+      font-family: ui-monospace, monospace;
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin: 1rem 0 1.5rem;
+    }
+    .controls { display: flex; gap: 0.5rem; justify-content: center; }
+    button {
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    #btn-toggle { background: #22c55e; color: #052e16; }
+    #btn-toggle.running { background: #eab308; color: #422006; }
+    #btn-lap { background: #3b82f6; color: #fff; }
+    #btn-reset { background: #475569; color: #fff; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 0;
+      max-height: 160px;
+      overflow-y: auto;
+      text-align: left;
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0.5rem;
+      border-bottom: 1px solid #334155;
+    }
+  </style>
+</head>
+<body>
+  <main class="stopwatch">
+    <h2>Stopwatch</h2>
+    <div id="timer-display">00:00.00</div>
+    <div class="controls">
+      <button id="btn-toggle">Start</button>
+      <button id="btn-lap" disabled>Lap</button>
+      <button id="btn-reset">Reset</button>
+    </div>
+    <ul id="laps-list"></ul>
+  </main>
+
+  <script>
+    let startTime = 0;
+    let elapsedTime = 0;
+    let timerInterval = null;
+    let lapCount = 0;
+
+    const display = document.getElementById('timer-display');
+    const toggleBtn = document.getElementById('btn-toggle');
+    const lapBtn = document.getElementById('btn-lap');
+    const lapsList = document.getElementById('laps-list');
+
+    function formatTime(ms) {
+      const minutes = Math.floor(ms / 60000);
+      const seconds = Math.floor((ms % 60000) / 1000);
+      const centiseconds = Math.floor((ms % 1000) / 10);
+      return (
+        String(minutes).padStart(2, '0') + ':' +
+        String(seconds).padStart(2, '0') + '.' +
+        String(centiseconds).padStart(2, '0')
+      );
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      if (!timerInterval) {
+        startTime = Date.now() - elapsedTime;
+        timerInterval = setInterval(() => {
+          elapsedTime = Date.now() - startTime;
+          display.textContent = formatTime(elapsedTime);
+        }, 10);
+        toggleBtn.textContent = 'Pause';
+        toggleBtn.classList.add('running');
+        lapBtn.disabled = false;
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        toggleBtn.textContent = 'Start';
+        toggleBtn.classList.remove('running');
+        lapBtn.disabled = true;
+      }
+    });
+
+    lapBtn.addEventListener('click', () => {
+      lapCount++;
+      const li = document.createElement('li');
+      li.innerHTML = `<span>Lap ${lapCount}</span><span>${formatTime(elapsedTime)}</span>`;
+      lapsList.prepend(li);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      elapsedTime = 0;
+      lapCount = 0;
+      display.textContent = '00:00.00';
+      toggleBtn.textContent = 'Start';
+      toggleBtn.classList.remove('running');
+      lapBtn.disabled = true;
+      lapsList.innerHTML = '';
+    });
+  </script>
+</body>
+</html>
