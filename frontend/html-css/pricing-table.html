@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Table</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .pricing-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      max-width: 1050px;
+      width: 100%;
+    }
+
+    .tier {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 1rem;
+      padding: 2rem;
+      flex: 1 1 280px;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tier:hover {
+      transform: translateY(-6px);
+      border-color: #38bdf8;
+    }
+
+    .tier.featured {
+      background: #1e293b;
+      border: 2px solid #38bdf8;
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      right: 1.5rem;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .tier-name {
+      font-size: 1.125rem;
+      color: #94a3b8;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+
+    .price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #94a3b8;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .features li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #334155;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .cta {
+      display: block;
+      text-align: center;
+      padding: 0.85rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      background: #334155;
+      color: #fff;
+      transition: background 0.2s;
+    }
+
+    .tier.featured .cta {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .cta:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <section class="pricing-container">
+    <div class="tier">
+      <h2 class="tier-name">Starter</h2>
+      <p class="price">$9<span>/mo</span></p>
+      <ul class="features">
+        <li>5 Active Projects</li>
+        <li>10 GB Storage</li>
+        <li>Community Support</li>
+      </ul>
+      <a href="#" class="cta">Get Started</a>
+    </div>
+
+    <div class="tier featured">
+      <span class="badge">Most Popular</span>
+      <h2 class="tier-name">Pro</h2>
+      <p class="price">$29<span>/mo</span></p>
+      <ul class="features">
+        <li>Unlimited Projects</li>
+        <li>100 GB Storage</li>
+        <li>Priority Email Support</li>
+      </ul>
+      <a href="#" class="cta">Start Free Trial</a>
+    </div>
+
+    <div class="tier">
+      <h2 class="tier-name">Team</h2>
+      <p class="price">$79<span>/mo</span></p>
+      <ul class="features">
+        <li>Unlimited Everything</li>
+        <li>1 TB Shared Storage</li>
+        <li>24/7 Dedicated Support</li>
+      </ul>
+      <a href="#" class="cta">Contact Sales</a>
+    </div>
+  </section>
+</body>
+</html>
