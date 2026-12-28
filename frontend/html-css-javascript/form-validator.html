@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Form Validator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f1f5f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 1rem; }
+    .form-card { background: #fff; padding: 2rem; border-radius: 12px; width: 100%; max-width: 420px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+    h1 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #0f172a; }
+    .field { margin-bottom: 1.1rem; }
+    label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input { width: 100%; padding: 0.7rem; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+    input:focus { border-color: #2563eb; }
+    .field.valid input { border-color: #10b981; }
+    .field.invalid input { border-color: #ef4444; }
+    .error-msg { color: #ef4444; font-size: 0.8rem; margin-top: 0.3rem; min-height: 1rem; display: block; }
+    button { width: 100%; padding: 0.8rem; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 0.5rem; }
+    button:hover { background: #1d4ed8; }
+    .success-banner { display: none; background: #dcfce7; color: #166534; padding: 0.75rem; border-radius: 6px; text-align: center; margin-top: 1rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="form-card">
+    <h1>Create Account</h1>
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="min 3 characters">
+        <small class="error-msg"></small>
+      </div>
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com">
+        <small class="error-msg"></small>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Min 8 chars, 1 number, 1 uppercase">
+        <small class="error-msg"></small>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" placeholder="Re-enter password">
+        <small class="error-msg"></small>
+      </div>
+      <button type="submit">Register</button>
+      <div id="successBanner" class="success-banner">Account validated and ready!</div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const fields = {
+      username: document.getElementById('username'),
+      email: document.getElementById('email'),
+      password: document.getElementById('password'),
+      confirm: document.getElementById('confirm')
+    };
+
+    const validators = {
+      username: (val) => val.trim().length >= 3 ? '' : 'Username must be at least 3 characters.',
+      email: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) ? '' : 'Enter a valid email address.',
+      password: (val) => /^(?=.*[A-Z])(?=.*\d).{8,}$/.test(val) ? '' : 'Min 8 chars, 1 uppercase letter, and 1 number.',
+      confirm: (val) => val && val === fields.password.value ? '' : 'Passwords do not match.'
+    };
+
+    function validateField(name) {
+      const input = fields[name];
+      const wrapper = input.parentElement;
+      const errorEl = wrapper.querySelector('.error-msg');
+      const errorMessage = validators[name](input.value);
+
+      wrapper.classList.toggle('invalid', Boolean(errorMessage));
+      wrapper.classList.toggle('valid', !errorMessage);
+      input.setAttribute('aria-invalid', Boolean(errorMessage));
+      errorEl.textContent = errorMessage;
+
+      return !errorMessage;
+    }
+
+    Object.keys(fields).forEach((name) => {
+      fields[name].addEventListener('input', () => {
+        validateField(name);
+        if (name === 'password' && fields.confirm.value) validateField('confirm');
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const isFormValid = Object.keys(fields).map(validateField).every(Boolean);
+      document.getElementById('successBanner').style.display = isFormValid ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>

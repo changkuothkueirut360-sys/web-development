@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget & Expense Tracker</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #10b981;
+      --red: #ef4444;
+      --primary: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 2rem 1rem; }
+    .container { width: 100%; max-width: 450px; background: var(--surface); padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    h1 { font-size: 1.25rem; margin-bottom: 1rem; text-align: center; }
+    .balance-box { text-align: center; padding: 1rem; background: var(--bg); border-radius: 8px; margin-bottom: 1rem; }
+    .balance-box h2 { font-size: 2rem; margin-top: 0.25rem; }
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .card { padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; text-align: center; }
+    .card p { font-size: 0.85rem; color: var(--muted); }
+    .income { color: var(--green); font-weight: 700; font-size: 1.1rem; }
+    .expense { color: var(--red); font-weight: 700; font-size: 1.1rem; }
+    form { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+    input, button { padding: 0.75rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.95rem; }
+    button { background: var(--primary); color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    ul { list-style: none; max-height: 220px; overflow-y: auto; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem; border-bottom: 1px solid var(--border); }
+    li.plus { border-left: 4px solid var(--green); }
+    li.minus { border-left: 4px solid var(--red); }
+    .delete-btn { background: transparent; color: var(--red); border: none; font-weight: bold; cursor: pointer; padding: 0 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Expense Tracker</h1>
+    <div class="balance-box">
+      <small>CURRENT BALANCE</small>
+      <h2 id="balance">$0.00</h2>
+    </div>
+
+    <div class="summary">
+      <div class="card"><p>INCOME</p><span id="money-plus" class="income">+$0.00</span></div>
+      <div class="card"><p>EXPENSE</p><span id="money-minus" class="expense">-$0.00</span></div>
+    </div>
+
+    <form id="form">
+      <input type="text" id="text" placeholder="Description (e.g., Salary, Rent)" required>
+      <input type="number" id="amount" step="0.01" placeholder="Amount (- for expense, + for income)" required>
+      <button type="submit">Add Transaction</button>
+    </form>
+
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    const balanceEl = document.getElementById('balance');
+    const plusEl = document.getElementById('money-plus');
+    const minusEl = document.getElementById('money-minus');
+    const listEl = document.getElementById('list');
+    const form = document.getElementById('form');
+    const textInput = document.getElementById('text');
+    const amountInput = document.getElementById('amount');
+
+    let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+
+    const formatCurrency = (num) => `$${Math.abs(num).toFixed(2)}`;
+
+    function updateUI() {
+      listEl.innerHTML = '';
+      let total = 0, income = 0, expense = 0;
+
+      transactions.forEach(({ id, text, amount }) => {
+        total += amount;
+        amount > 0 ? (income += amount) : (expense += amount);
+
+        const li = document.createElement('li');
+        li.className = amount > 0 ? 'plus' : 'minus';
+        li.innerHTML = `
+          <span>${text}</span>
+          <div>
+            <strong>${amount > 0 ? '+' : '-'}${formatCurrency(amount)}</strong>
+            <button class="delete-btn" onclick="removeTransaction(${id})">✕</button>
+          </div>
+        `;
+        listEl.appendChild(li);
+      });
+
+      balanceEl.textContent = `${total < 0 ? '-' : ''}${formatCurrency(total)}`;
+      plusEl.textContent = `+${formatCurrency(income)}`;
+      minusEl.textContent = `-${formatCurrency(expense)}`;
+      localStorage.setItem('transactions', JSON.stringify(transactions));
+    }
+
+    function removeTransaction(id) {
+      transactions = transactions.filter(t => t.id !== id);
+      updateUI();
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = parseFloat(amountInput.value);
+      if (!textInput.value.trim() || isNaN(amount) || amount === 0) return;
+
+      transactions.push({ id: Date.now(), text: textInput.value.trim(), amount });
+      textInput.value = '';
+      amountInput.value = '';
+      updateUI();
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>

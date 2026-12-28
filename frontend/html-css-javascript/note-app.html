@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Notes App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; padding: 2rem 1rem; max-width: 900px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    input[type="search"] { padding: 0.65rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; width: 260px; font-size: 0.95rem; }
+    .composer { background: #fff; padding: 1.25rem; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .composer input, .composer textarea { border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem; font-size: 0.95rem; width: 100%; }
+    .composer textarea { resize: vertical; min-height: 80px; }
+    .composer button { align-self: flex-end; background: #2563eb; color: #fff; border: none; padding: 0.65rem 1.25rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .note-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .note-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .note-card p { color: #475569; font-size: 0.92rem; line-height: 1.5; white-space: pre-wrap; margin-bottom: 1rem; }
+    .note-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 0.75rem; font-size: 0.8rem; color: #94a3b8; }
+    .delete-btn { background: none; border: none; color: #ef4444; cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quick Notes</h1>
+    <input type="search" id="searchInput" placeholder="Search notes...">
+  </header>
+
+  <form class="composer" id="noteForm">
+    <input type="text" id="noteTitle" placeholder="Note title..." required>
+    <textarea id="noteBody" placeholder="Write your note here..." required></textarea>
+    <button type="submit">Save Note</button>
+  </form>
+
+  <div class="grid" id="notesGrid"></div>
+
+  <script>
+    const noteForm = document.getElementById('noteForm');
+    const titleInput = document.getElementById('noteTitle');
+    const bodyInput = document.getElementById('noteBody');
+    const searchInput = document.getElementById('searchInput');
+    const notesGrid = document.getElementById('notesGrid');
+
+    let notes = JSON.parse(localStorage.getItem('pro_notes')) || [];
+
+    function renderNotes(filter = '') {
+      notesGrid.innerHTML = '';
+      const query = filter.toLowerCase();
+
+      notes
+        .filter(n => n.title.toLowerCase().includes(query) || n.body.toLowerCase().includes(query))
+        .forEach(note => {
+          const card = document.createElement('article');
+          card.className = 'note-card';
+          card.innerHTML = `
+            <div>
+              <h3>${escapeHTML(note.title)}</h3>
+              <p>${escapeHTML(note.body)}</p>
+            </div>
+            <div class="note-footer">
+              <span>${note.date}</span>
+              <button class="delete-btn" onclick="deleteNote(${note.id})">Delete</button>
+            </div>
+          `;
+          notesGrid.appendChild(card);
+        });
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function deleteNote(id) {
+      notes = notes.filter(n => n.id !== id);
+      localStorage.setItem('pro_notes', JSON.stringify(notes));
+      renderNotes(searchInput.value);
+    }
+
+    noteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      notes.unshift({
+        id: Date.now(),
+        title: titleInput.value.trim(),
+        body: bodyInput.value.trim(),
+        date: new Date().toLocaleDateString()
+      });
+      localStorage.setItem('pro_notes', JSON.stringify(notes));
+      titleInput.value = '';
+      bodyInput.value = '';
+      renderNotes(searchInput.value);
+    });
+
+    searchInput.addEventListener('input', (e) => renderNotes(e.target.value));
+
+    renderNotes();
+  </script>
+</body>
+</html>
