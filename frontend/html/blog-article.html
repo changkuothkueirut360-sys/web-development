@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Semantic HTML Still Rules the Web</title>
+</head>
+<body>
+
+  <article>
+    <header>
+      <p><small>WEB STANDARDS &bull; <time datetime="2026-12-29">December 29, 2026</time> &bull; 4 min read</small></p>
+      <h1>Why Semantic HTML Is Your Greatest Superpower as a Developer</h1>
+      <p><em>Before reaching for heavy frameworks or complex styling, clean HTML does half the heavy lifting for accessibility, SEO, and performance.</em></p>
+      <address>By <strong>Jordan K.</strong>, Frontend Architect</address>
+    </header>
+
+    <hr>
+
+    <nav aria-label="Table of Contents">
+      <h2>In This Article</h2>
+      <ul>
+        <li><a href="#meaning-over-divs">1. Meaning Over Generic Containers</a></li>
+        <li><a href="#built-in-superpowers">2. Built-in Browser Superpowers</a></li>
+        <li><a href="#accessibility-wins">3. Free Accessibility Wins</a></li>
+      </ul>
+    </nav>
+
+    <section id="meaning-over-divs">
+      <h2>1. Meaning Over Generic Containers</h2>
+      <p>Anyone can wrap a webpage in endless <code>&lt;div&gt;</code> tags, but browsers and assistive technologies rely on semantic tags to understand hierarchy. When you use <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;article&gt;</code>, you give your document a <mark>machine-readable map</mark>.</p>
+      
+      <blockquote cite="https://w3.org">
+        <p>"The power of the Web is in its universality. Access by everyone regardless of disability is an essential aspect."</p>
+        <footer>— <cite>Tim Berners-Lee, W3C Director</cite></footer>
+      </blockquote>
+    </section>
+
+    <section id="built-in-superpowers">
+      <h2>2. Built-in Browser Superpowers</h2>
+      <p>Modern HTML5 elements include native keyboard navigation, focus states, and interactive behaviors without a single line of JavaScript:</p>
+      
+      <figure>
+        <pre><code>&lt;details&gt;
+  &lt;summary&gt;Click to expand answer&lt;/summary&gt;
+  &lt;p&gt;Zero JavaScript required!&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+        <figcaption>Figure 1: Native disclosure widget using semantic HTML5 elements.</figcaption>
+      </figure>
+    </section>
+
+    <section id="accessibility-wins">
+      <h2>3. Free Accessibility Wins</h2>
+      <p>Using a real <code>&lt;button&gt;</code> instead of a clickable <code>&lt;span&gt;</code> automatically gives users <kbd>Enter</kbd> and <kbd>Space</kbd> key activation, screen-reader role announcements, and tab-order focus.</p>
+    </section>
+
+    <aside>
+      <h3>Key Takeaway</h3>
+      <p>Always ask yourself: <em>"Is there a native HTML element designed specifically for this job?"</em> Nine times out of ten, the answer is yes.</p>
+    </aside>
+
+    <hr>
+
+    <footer>
+      <p>Tags: <a href="#top">#HTML5</a>, <a href="#top">#Accessibility</a>, <a href="#top">#WebDev</a></p>
+      <p><a href="#top">&uarr; Back to top</a></p>
+    </footer>
+  </article>
+
+</body>
+</html>

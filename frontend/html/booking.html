@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kampala Web Craft Workshop — Ticket Booking</title>
+</head>
+<body>
+
+  <header>
+    <h1>Kampala Web Craft Live Workshop</h1>
+    <p>Reserve your seat for an intensive hands-on Saturday session on modern semantic architecture.</p>
+    <ul>
+      <li><strong>Venue:</strong> Innovation Hub Auditorium, Kampala</li>
+      <li><strong>Seats Remaining:</strong> <progress value="38" max="50">38 of 50</progress> (38 / 50 booked)</li>
+    </ul>
+  </header>
+
+  <main>
+    <form action="#" method="post">
+      
+      <fieldset>
+        <legend><strong>Step 1: Select Date, Session &amp; Tickets</strong></legend>
+        
+        <p>
+          <label for="workshop-date">Preferred Workshop Date *</label><br>
+          <input type="date" id="workshop-date" name="workshop_date" min="2027-01-09" max="2027-03-27" required>
+        </p>
+
+        <p>
+          <label for="arrival-time">Preferred Check-In Slot *</label><br>
+          <input type="time" id="arrival-time" name="arrival_time" min="08:30" max="10:00" value="09:00" required>
+          <small>(Check-in runs between 08:30 and 10:00)</small>
+        </p>
+
+        <p>
+          <label for="ticket-count">Number of Tickets (Max 5 per order) *</label><br>
+          <input type="number" id="ticket-count" name="ticket_count" min="1" max="5" value="1" required>
+        </p>
+
+        <p>Ticket Tier *</p>
+        <p>
+          <input type="radio" id="tier-student" name="ticket_tier" value="student" required>
+          <label for="tier-student">Student Pass (Free with ID)</label><br>
+
+          <input type="radio" id="tier-pro" name="ticket_tier" value="pro" checked>
+          <label for="tier-pro">Developer Pass (Includes Lunch &amp; Workbook)</label><br>
+
+          <input type="radio" id="tier-vip" name="ticket_tier" value="vip">
+          <label for="tier-vip">VIP Front-Row + 1-on-1 Code Review</label>
+        </p>
+      </fieldset>
+
+      <br>
+
+      <fieldset>
+        <legend><strong>Step 2: Attendee Information</strong></legend>
+        
+        <p>
+          <label for="attendee-name">Primary Attendee Name *</label><br>
+          <input type="text" id="attendee-name" name="attendee_name" required autocomplete="name">
+        </p>
+
+        <p>
+          <label for="attendee-email">Confirmation Email *</label><br>
+          <input type="email" id="attendee-email" name="attendee_email" required autocomplete="email">
+        </p>
+
+        <p>
+          <label for="city">City / District (Type or choose)</label><br>
+          <input list="uganda-cities" id="city" name="city" placeholder="Start typing...">
+          <datalist id="uganda-cities">
+            <option value="Kampala">
+            <option value="Nansana">
+            <option value="Wakiso">
+            <option value="Entebbe">
+            <option value="Jinja">
+            <option value="Mbarara">
+          </datalist>
+        </p>
+
+        <p>
+          <label for="promo-code">Promo Code (Format: 3 letters + 3 digits, e.g., DEV101)</label><br>
+          <input type="text" id="promo-code" name="promo_code" pattern="[A-Za-z]{3}[0-9]{3}" title="Three letters followed by three numbers (e.g., DEV101)" placeholder="DEV101">
+        </p>
+
+        <p>
+          <label for="dietary">Dietary or Accessibility Accommodations</label><br>
+          <textarea id="dietary" name="dietary" rows="3" cols="40" placeholder="Wheelchair access, vegetarian meal, etc."></textarea>
+        </p>
+      </fieldset>
+
+      <br>
+
+      <button type="submit">Complete Reservation</button>
+
+    </form>
+  </main>
+
+</body>
+</html>
