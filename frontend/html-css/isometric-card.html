@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Isometric Product Showcase</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1e293b, #090d16);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+      perspective: 1200px;
+    }
+
+    .stage {
+      width: 340px;
+      height: 440px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card-3d {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Tilt the card into 3D space on hover */
+    .stage:hover .card-3d {
+      transform: rotateX(14deg) rotateY(-16deg) rotateZ(2deg);
+      box-shadow: 25px 35px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Layer 1: Base Plate */
+    .layer-base {
+      transform: translateZ(20px);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .stage:hover .layer-base { transform: translateZ(35px); }
+
+    .brand {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* Layer 2: Floating Product Hardware Graphic */
+    .product-visual {
+      height: 180px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .device-body {
+      width: 190px;
+      height: 110px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      box-shadow: 0 20px 30px rgba(56, 189, 248, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      transform: translateZ(30px);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .stage:hover .device-body {
+      transform: translateZ(75px) translateY(-8px);
+    }
+
+    /* Layer 3: Floating Spec Callout Pill */
+    .spec-pill {
+      position: absolute;
+      top: 12px;
+      right: 6px;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transform: translateZ(40px);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .stage:hover .spec-pill {
+      transform: translateZ(110px) translateX(10px);
+    }
+
+    /* Layer 4: Footer Details */
+    .layer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transform: translateZ(25px);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .stage:hover .layer-footer { transform: translateZ(45px); }
+
+    .price { font-size: 1.5rem; font-weight: 700; }
+
+    .cta {
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" tabindex="0" aria-label="Hover to inspect 3D hardware card">
+    <div class="card-3d">
+      <div class="layer-base">
+        <span class="brand">Aether Audio</span>
+        <h2 style="font-size: 1.5rem; margin-top: 0.25rem;">Studio DAC Pro</h2>
+      </div>
+
+      <div class="product-visual">
+        <div class="device-body">32-BIT / 768kHz</div>
+        <span class="spec-pill">Dual ESS Sabre</span>
+      </div>
+
+      <div class="layer-footer">
+        <div>
+          <span style="display: block; font-size: 0.75rem; color: #94a3b8;">Direct Price</span>
+          <span class="price">$299</span>
+        </div>
+        <span class="cta">Pre-Order</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

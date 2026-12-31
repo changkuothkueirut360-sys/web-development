@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive CSS Boarding Pass</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #e2e8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    #flip-toggle { display: none; }
+
+    .flip-btn {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ticket-scene {
+      width: 360px;
+      height: 540px;
+      perspective: 1200px;
+    }
+
+    .ticket-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+
+    #flip-toggle:checked ~ .ticket-scene .ticket-card {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .back { transform: rotateY(180deg); padding: 2rem; justify-content: space-between; }
+
+    .ticket-top {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.75rem;
+    }
+
+    .route {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .airport { font-size: 2.25rem; font-weight: 800; letter-spacing: 0.04em; }
+
+    .ticket-mid {
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      flex: 1;
+    }
+
+    .meta-label { font-size: 0.7rem; text-transform: uppercase; color: #64748b; letter-spacing: 0.08em; }
+    .meta-val { font-size: 1rem; font-weight: 700; color: #0f172a; margin-top: 0.2rem; }
+
+    /* Perforated Tear Line with Side Cutouts */
+    .perforation {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .perforation::before,
+    .perforation::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+    }
+
+    .perforation::before { left: -14px; }
+    .perforation::after { right: -14px; }
+
+    .tear-line {
+      width: 100%;
+      border-top: 2px dashed #cbd5e1;
+      margin: 0 18px;
+    }
+
+    /* Pure CSS Barcode */
+    .ticket-stub {
+      padding: 1.25rem 1.75rem 1.75rem;
+      text-align: center;
+    }
+
+    .barcode {
+      height: 54px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #0f172a 0px, #0f172a 3px,
+        transparent 3px, transparent 6px,
+        #0f172a 6px, #0f172a 7px,
+        transparent 7px, transparent 11px,
+        #0f172a 11px, #0f172a 15px,
+        transparent 15px, transparent 18px
+      );
+    }
+
+    @media print {
+      body { background: #fff; }
+      .flip-btn { display: none; }
+      .face { box-shadow: none; border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <input type="checkbox" id="flip-toggle" />
+    <label for="flip-toggle" class="flip-btn">Flip Ticket (Terms &amp; QR)</label>
+
+    <div class="ticket-scene">
+      <div class="ticket-card">
+        <!-- Front Face -->
+        <section class="face front">
+          <div class="ticket-top">
+            <span style="font-size: 0.75rem; letter-spacing: 0.15em; color: #38bdf8;">NORDIC AIRWAYS &bull; FIRST</span>
+            <div class="route">
+              <div>
+                <div class="airport">EBB</div>
+                <div style="font-size: 0.8rem; color: #94a3b8;">Entebbe</div>
+              </div>
+              <span style="font-size: 1.5rem;">&#9992;</span>
+              <div style="text-align: right;">
+                <div class="airport">ZRH</div>
+                <div style="font-size: 0.8rem; color: #94a3b8;">Zurich</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-mid">
+            <div>
+              <div class="meta-label">Passenger</div>
+              <div class="meta-val">K. MUKASA</div>
+            </div>
+            <div>
+              <div class="meta-label">Flight</div>
+              <div class="meta-val">NA 408</div>
+            </div>
+            <div>
+              <div class="meta-label">Gate</div>
+              <div class="meta-val">B12</div>
+            </div>
+            <div>
+              <div class="meta-label">Seat</div>
+              <div class="meta-val">02A</div>
+            </div>
+          </div>
+
+          <div class="perforation" aria-hidden="true">
+            <div class="tear-line"></div>
+          </div>
+
+          <div class="ticket-stub">
+            <div class="barcode" role="img" aria-label="Boarding pass barcode"></div>
+            <p style="font-size: 0.75rem; color: #64748b; margin-top: 0.5rem; letter-spacing: 0.2em;">
+              0019-8472-9910
+            </p>
+          </div>
+        </section>
+
+        <!-- Back Face -->
+        <section class="face back">
+          <div>
+            <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Boarding Instructions</h2>
+            <p style="font-size: 0.9rem; color: #475569; line-height: 1.6;">
+              Gates close 20 minutes prior to departure. Please present a valid passport along
+              with this digital or printed boarding pass at security and boarding checkpoints.
+            </p>
+          </div>
+          <div style="border-top: 1px solid #e2e8f0; padding-top: 1rem; font-size: 0.8rem; color: #64748b;">
+            <strong>Cabin Baggage:</strong> 2 pieces up to 12kg total.<br />
+            <strong>Lounge Access:</strong> Included (Terminal 2).
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

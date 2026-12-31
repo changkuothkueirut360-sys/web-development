@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrollytelling Milestone Timeline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #090d16;
+      color: #f8fafc;
+    }
+
+    .era {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      align-items: center;
+      padding: 4rem clamp(1.5rem, 6vw, 6rem);
+      gap: 3rem;
+      position: relative;
+      background: radial-gradient(circle at 80% 50%, var(--glow), transparent 60%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Sticky Year Anchor */
+    .year-column {
+      position: sticky;
+      top: 25vh;
+    }
+
+    .year {
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.25));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .era-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Glassmorphic Narrative Card */
+    .story-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .story-card h2 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      margin-bottom: 1rem;
+    }
+
+    .story-card p {
+      color: #cbd5e1;
+      line-height: 1.75;
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 800px) {
+      .era {
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 1.5rem;
+      }
+      .year-column { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <section class="era" style="--glow: rgba(56, 189, 248, 0.18);">
+    <div class="year-column">
+      <div class="year">1996</div>
+      <span class="era-tag">Milestone 01 &bull; Foundations</span>
+    </div>
+    <article class="story-card">
+      <h2>CSS Level 1 Arrives</h2>
+      <p>
+        Cascading Style Sheets separated document structure from visual presentation for the
+        first time. Early web designers gained control over fonts, margins, and background
+        colors without abusing HTML spacer tables.
+      </p>
+    </article>
+  </section>
+
+  <section class="era" style="--glow: rgba(168, 85, 247, 0.2);">
+    <div class="year-column">
+      <div class="year">2012</div>
+      <span class="era-tag">Milestone 02 &bull; One-Dimensional Flow</span>
+    </div>
+    <article class="story-card">
+      <h2>Flexbox Transforms Alignment</h2>
+      <p>
+        Vertical centering and equal-height columns shifted from fragile float hacks to
+        predictable single-axis layout rules. Responsive navigation bars and card rows
+        became effortless across screen sizes.
+      </p>
+    </article>
+  </section>
+
+  <section class="era" style="--glow: rgba(52, 211, 153, 0.18);">
+    <div class="year-column">
+      <div class="year">2017</div>
+      <span class="era-tag">Milestone 03 &bull; Two-Dimensional Systems</span>
+    </div>
+    <article class="story-card">
+      <h2>CSS Grid Redefines Web Architecture</h2>
+      <p>
+        With native rows, columns, and template areas, developers gained true editorial
+        control over two-dimensional space—unlocking bento dashboards, asymmetric magazines,
+        and fluid galleries with minimal markup.
+      </p>
+    </article>
+  </section>
+</body>
+</html>

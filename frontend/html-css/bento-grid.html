@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure CSS Bento Grid Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --success: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .dashboard {
+      width: 100%;
+      max-width: 1040px;
+    }
+
+    /* Hide native radio inputs */
+    input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Header & Tab Controls */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--card);
+      padding: 0.35rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tabs label {
+      padding: 0.5rem 1.1rem;
+      border-radius: 7px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    /* Active Tab Styling via :checked */
+    #tab-overview:checked ~ .header label[for="tab-overview"],
+    #tab-analytics:checked ~ .header label[for="tab-analytics"] {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* Bento Grid Layout */
+    .bento-grid {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(150px, auto);
+      gap: 1.25rem;
+    }
+
+    #tab-overview:checked ~ .grid-overview,
+    #tab-analytics:checked ~ .grid-analytics {
+      display: grid;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover { border-color: var(--accent); }
+
+    .span-2 { grid-column: span 2; }
+    .row-2 { grid-row: span 2; }
+
+    .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .metric {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--success);
+    }
+
+    /* CSS Bar Chart */
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.75rem;
+      height: 140px;
+      padding-top: 1rem;
+    }
+
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, var(--accent), rgba(56, 189, 248, 0.2));
+      border-radius: 6px 6px 0 0;
+      height: var(--h);
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .span-2, .row-2 { grid-column: span 1; grid-row: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="dashboard">
+    <input type="radio" name="view" id="tab-overview" checked />
+    <input type="radio" name="view" id="tab-analytics" />
+
+    <header class="header">
+      <div>
+        <h1>Workspace Telemetry</h1>
+        <p style="color: var(--muted); font-size: 0.9rem;">Pure CSS State Management</p>
+      </div>
+      <nav class="tabs" aria-label="Dashboard Views">
+        <label for="tab-overview">Overview</label>
+        <label for="tab-analytics">Traffic &amp; Load</label>
+      </nav>
+    </header>
+
+    <!-- View 1: Overview -->
+    <section class="bento-grid grid-overview">
+      <article class="card span-2">
+        <span class="label">Monthly Recurring Revenue</span>
+        <div class="metric">$48,920</div>
+        <span class="badge">+14.2% vs last month</span>
+      </article>
+
+      <article class="card">
+        <span class="label">Active Users</span>
+        <div class="metric">12.4k</div>
+        <span class="badge">99.98% Uptime</span>
+      </article>
+
+      <article class="card row-2">
+        <span class="label">System Status</span>
+        <div>
+          <p style="margin-bottom: 0.75rem; font-weight: 600;">All Nodes Operational</p>
+          <p style="color: var(--muted); font-size: 0.875rem; line-height: 1.5;">
+            Edge caching active across 14 global regions with 24ms median latency.
+          </p>
+        </div>
+        <span class="badge">Healthy</span>
+      </article>
+
+      <article class="card span-2">
+        <span class="label">Weekly Deployments</span>
+        <div class="bars" aria-hidden="true">
+          <div class="bar" style="--h: 45%"></div>
+          <div class="bar" style="--h: 70%"></div>
+          <div class="bar" style="--h: 55%"></div>
+          <div class="bar" style="--h: 90%"></div>
+          <div class="bar" style="--h: 75%"></div>
+          <div class="bar" style="--h: 100%"></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="label">Conversion</span>
+        <div class="metric">4.8%</div>
+        <span class="badge">+0.6%</span>
+      </article>
+    </section>
+
+    <!-- View 2: Analytics -->
+    <section class="bento-grid grid-analytics">
+      <article class="card span-2">
+        <span class="label">API Requests (24h)</span>
+        <div class="metric">2.84M</div>
+        <span class="badge">Peak: 410 req/s</span>
+      </article>
+      <article class="card span-2">
+        <span class="label">Average Response Time</span>
+        <div class="metric">38ms</div>
+        <span class="badge">-12ms improvement</span>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

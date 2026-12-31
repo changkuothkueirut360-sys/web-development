@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Magazine Spread</title>
+  <style>
+    :root {
+      --paper: #faf7f2;
+      --ink: #1c1917;
+      --subtle: #57534e;
+      --rule: #d6d3d1;
+      --accent: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      padding: clamp(1.5rem, 4vw, 3.5rem);
+      line-height: 1.7;
+    }
+
+    .spread {
+      max-width: 1100px;
+      margin: 0 auto;
+      border-top: 4px double var(--ink);
+      border-bottom: 4px double var(--ink);
+      padding: 2rem 0;
+    }
+
+    .masthead {
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .kicker {
+      font-family: system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin: 0.5rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .byline {
+      font-style: italic;
+      color: var(--subtle);
+      font-size: 0.95rem;
+    }
+
+    /* Multi-column Print Layout */
+    .editorial-body {
+      column-count: 3;
+      column-gap: 2.25rem;
+      column-rule: 1px solid var(--rule);
+      text-align: justify;
+    }
+
+    .editorial-body p {
+      margin-bottom: 1.15rem;
+      font-size: 1.02rem;
+    }
+
+    /* Editorial Drop Cap */
+    .editorial-body p:first-of-type::first-letter {
+      float: left;
+      font-size: 4.2rem;
+      line-height: 0.82;
+      padding-right: 0.6rem;
+      padding-top: 0.1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Circular Float with shape-outside */
+    .orb-figure {
+      float: left;
+      width: 140px;
+      height: 140px;
+      margin: 0.25rem 1.25rem 0.75rem 0;
+      border-radius: 50%;
+      shape-outside: circle(50%);
+      background: radial-gradient(circle at 30% 30%, #d6d3d1, #44403c);
+      display: grid;
+      place-items: center;
+      color: var(--paper);
+      font-family: system-ui, sans-serif;
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    blockquote {
+      break-inside: avoid;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 1rem 0;
+      margin: 1.25rem 0;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      font-style: italic;
+      text-align: left;
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .editorial-body { column-count: 2; }
+    }
+
+    @media (max-width: 600px) {
+      .editorial-body { column-count: 1; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <article class="spread">
+    <header class="masthead">
+      <span class="kicker">Architecture &amp; Print Craft</span>
+      <h1>The Quiet Revival of Swiss Grid Typography</h1>
+      <p class="byline">By Clara Vance &bull; Autumn Design Quarterly</p>
+    </header>
+
+    <div class="editorial-body">
+      <p>
+        Long before responsive breakpoints and fluid viewports reshaped digital publishing,
+        mid-century Swiss typographers discovered that strict mathematical proportions bring
+        calm clarity to dense information. Every margin, column rule, and baseline served a
+        deliberate structural purpose.
+      </p>
+
+      <div class="orb-figure" role="img" aria-label="Geometric typography study">
+        FIG 01.<br />RADIAL WRAP
+      </div>
+
+      <p>
+        When text wraps naturally around organic geometry, the reader’s eye experiences a
+        tactile rhythm reminiscent of broadsheet newspapers and art monographs. Modern CSS
+        reclaims these print-room techniques directly inside the browser.
+      </p>
+
+      <blockquote>
+        “A well-proportioned page is not decoration; it is an invitation to read without fatigue.”
+      </blockquote>
+
+      <p>
+        By pairing classical serif proportions with disciplined vertical rules, web layouts
+        escape the monotony of identical stacked cards. Contrast in scale—anchored by a bold
+        drop cap and concise pull quotes—guides attention effortlessly across columns.
+      </p>
+
+      <p>
+        As screens grow sharper and variable fonts mature, editorial design on the web is
+        entering a golden era where heritage craftsmanship meets modern adaptability.
+      </p>
+    </div>
+  </article>
+</body>
+</html>
