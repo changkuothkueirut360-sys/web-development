@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamFlix Homepage</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #18181b;
+      --accent: #e11d48;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.1rem 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(9, 9, 11, 0.9), transparent);
+      z-index: 10;
+    }
+    .logo { font-size: 1.5rem; font-weight: 900; color: var(--accent); letter-spacing: -0.04em; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; font-size: 0.9rem; }
+    .nav-links a { color: var(--text); text-decoration: none; opacity: 0.85; }
+    .nav-links a:hover { opacity: 1; }
+
+    /* Hero Banner */
+    .hero {
+      min-height: 75vh;
+      padding: 0 4% 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        linear-gradient(to top, var(--bg) 8%, transparent 60%),
+        linear-gradient(to right, rgba(9, 9, 11, 0.92) 25%, transparent 80%),
+        radial-gradient(circle at 75% 30%, #3b0764, #1e1b4b 50%, #09090b);
+    }
+
+    .hero-tag {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.75rem); max-width: 600px; line-height: 1.05; margin-bottom: 1rem; }
+    .hero p { max-width: 520px; color: var(--muted); font-size: 1rem; line-height: 1.5; margin-bottom: 1.5rem; }
+
+    .hero-actions { display: flex; gap: 0.85rem; }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-play { background: #ffffff; color: #09090b; }
+    .btn-info { background: rgba(255, 255, 255, 0.18); color: #ffffff; backdrop-filter: blur(8px); }
+
+    /* Horizontal Row */
+    .row { padding: 1.5rem 4% 2.5rem; }
+    .row h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+
+    .carousel {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(210px, 1fr);
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.5rem;
+    }
+    .carousel::-webkit-scrollbar { height: 6px; }
+    .carousel::-webkit-scrollbar-thumb { background: #27272a; border-radius: 999px; }
+
+    .card {
+      scroll-snap-align: start;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+    .card:hover { transform: scale(1.04); }
+    .card h3 { font-size: 1rem; z-index: 1; }
+    .card span { font-size: 0.75rem; color: #e4e4e7; z-index: 1; }
+
+    .c1 { background: linear-gradient(135deg, #be123c, #1e1b4b); }
+    .c2 { background: linear-gradient(135deg, #0369a1, #0f172a); }
+    .c3 { background: linear-gradient(135deg, #047857, #064e3b); }
+    .c4 { background: linear-gradient(135deg, #b45309, #451a03); }
+    .c5 { background: linear-gradient(135deg, #6d28d9, #1e1b4b); }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">STREAMFLIX</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Series</a></li>
+      <li><a href="#">Movies</a></li>
+      <li><a href="#">My List</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <span class="hero-tag">ORIGINAL SERIES</span>
+    <h1>ECHOES OF ORBIT</h1>
+    <p>When a deep-space relay picks up an impossible signal from Earth's past, a five-person crew must rewrite navigation protocols to survive.</p>
+    <div class="hero-actions">
+      <button class="btn btn-play">▶ Play</button>
+      <button class="btn btn-info">ⓘ More Info</button>
+    </div>
+  </header>
+
+  <section class="row">
+    <h2>Trending Now</h2>
+    <div class="carousel">
+      <article class="card c1"><h3>Crimson Tide</h3><span>Sci-Fi • 2026</span></article>
+      <article class="card c2"><h3>Deep Blue Protocol</h3><span>Thriller • 4K</span></article>
+      <article class="card c3"><h3>Emerald Canopy</h3><span>Documentary</span></article>
+      <article class="card c4"><h3>Solaris Dust</h3><span>Drama • 2 Seasons</span></article>
+      <article class="card c5"><h3>Violet Static</h3><span>Cyberpunk • New</span></article>
+    </div>
+  </section>
+</body>
+</html>

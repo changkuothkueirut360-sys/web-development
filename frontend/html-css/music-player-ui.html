@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure CSS Music Player</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(30, 41, 59, 0.75);
+      --accent: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top right, #1e3a8a, var(--bg) 60%);
+      color: var(--text-main);
+      padding: 1rem;
+    }
+
+    .player {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 1.75rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .album-art {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0284c7, #6366f1, #ec4899);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vinyl-ring {
+      width: 55%;
+      height: 55%;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+    }
+
+    .vinyl-core {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+
+    .track-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .track-title { font-size: 1.15rem; font-weight: 700; }
+    .artist-name { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    /* Pure CSS Like Toggle */
+    #like-toggle { display: none; }
+    .like-btn {
+      cursor: pointer;
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      transition: transform 0.2s, color 0.2s;
+      user-select: none;
+    }
+    #like-toggle:checked + .like-btn {
+      color: #f43f5e;
+      transform: scale(1.15);
+    }
+
+    /* Progress Bar */
+    .progress-container { margin-bottom: 1.5rem; }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+    .progress-fill {
+      width: 42%;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    .timestamps {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.5rem;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .ctrl-btn:hover { color: var(--text-main); }
+
+    #play-toggle { display: none; }
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0f172a;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+      transition: transform 0.15s ease;
+      user-select: none;
+    }
+    .play-btn:active { transform: scale(0.94); }
+    .play-btn::after { content: "▶"; margin-left: 3px; }
+    #play-toggle:checked + .play-btn::after { content: "❚❚"; margin-left: 0; }
+  </style>
+</head>
+<body>
+  <article class="player" aria-label="Audio Player">
+    <div class="album-art">
+      <div class="vinyl-ring"><div class="vinyl-core"></div></div>
+    </div>
+
+    <div class="track-info">
+      <div>
+        <h1 class="track-title">Midnight Horizon</h1>
+        <p class="artist-name">Neon Drift</p>
+      </div>
+      <input type="checkbox" id="like-toggle" />
+      <label for="like-toggle" class="like-btn" title="Favorite">♥</label>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <div class="timestamps"><span>1:34</span><span>3:45</span></div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" aria-label="Shuffle">⇄</button>
+      <button class="ctrl-btn" aria-label="Previous">⏮</button>
+      <input type="checkbox" id="play-toggle" />
+      <label for="play-toggle" class="play-btn" aria-label="Play or Pause"></label>
+      <button class="ctrl-btn" aria-label="Next">⏭</button>
+      <button class="ctrl-btn" aria-label="Repeat">↻</button>
+    </div>
+  </article>
+</body>
+</html>
